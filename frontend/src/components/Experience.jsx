@@ -1,0 +1,6 @@
+import React from 'react';
+import { BriefcaseBusiness, MapPin, GraduationCap } from 'lucide-react';
+
+export default function Experience() {
+  return <section id="experience" className="content-section"><div className="section-heading-simple"><span className="section-tag">MY JOURNEY</span><h2 className="section-title">Experience</h2><p>Practical technical support, teaching assistance and project development.</p></div><article className="experience-card glass-panel"><div className="experience-marker"><BriefcaseBusiness size={22}/></div><div className="experience-content"><div className="experience-top"><div><h3>Project Assistant / Teaching Support</h3><strong>NIELIT · National Institute of Electronics & Information Technology</strong></div><span className="experience-type">Part-time</span></div><div className="experience-meta"><span><MapPin size={14}/> Delhi, India</span><span><GraduationCap size={14}/> AI, Python & IT support</span></div><p>Supported academic and practical projects related to IT, Python programming and introductory machine learning. Helped learners with practical implementation, debugging and technical problem-solving during training activities.</p><div className="skill-tags"><span>Python</span><span>Artificial Intelligence</span><span>Machine Learning</span><span>Project Support</span></div></div></article></section>;
+}

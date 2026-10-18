@@ -1,0 +1,392 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. GLOBAL DESIGN TOKENS
+========================================= */
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #13231a;
+    background: #e6eee0;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+
+    --green: #174f3b;
+    --green-dark: #103d2d;
+    --green-mid: #377b59;
+    --sage: #d9e9d5;
+    --cream: #f8f5e9;
+    --ink: #13231a;
+    --muted: #53645a;
+
+    --glass: rgba(255, 255, 255, 0.59);
+    --line: rgba(255, 255, 255, 0.86);
+    --shadow: 0 10px 28px rgba(33, 75, 49, 0.10);
+
+    --page-width: 1500px;
+    --page-padding: 48px;
+}
+
+/* =========================================
+   2. RESET AND DOCUMENT
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.5;
+
+    background-color: #dce9d6;
+
+    /* Actual background image in public/images/background/ */
+    background-image:
+        linear-gradient(180deg,
+            rgba(237, 245, 225, 0.08),
+            rgba(245, 242, 221, 0.12)),
+        url('images/background/Dreamy Mint Botanical Waves.png');
+
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+/* =========================================
+   3. TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+}
+
+p {
+    line-height: 1.65;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    color: inherit;
+    cursor: pointer;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #3c8a60;
+    outline-offset: 3px;
+}
+
+::selection {
+    background: #28694d;
+    color: #fff;
+}
+
+/* =========================================
+   4. SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e7eee1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #91b39a;
+    border: 2px solid #e7eee1;
+    border-radius: 99px;
+}
+
+/* =========================================
+   5. MAIN LAYOUT
+========================================= */
+
+.app-container {
+    position: relative;
+    min-height: 100vh;
+    overflow: clip;
+}
+
+.page-shell {
+    width: 100%;
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding: 20px var(--page-padding) 0;
+}
+
+.main-content {
+    position: relative;
+    width: 100%;
+}
+
+/* =========================================
+   6. GLASSMORPHISM
+========================================= */
+
+.glass-panel {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 21px;
+    box-shadow: 0 6px 20px rgba(31, 66, 45, 0.1);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+    .glass-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(31, 66, 45, 0.14);
+    }
+}
+
+/* =========================================
+   7. SECTION LABELS
+========================================= */
+
+.section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 6px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 999px;
+
+    background: rgba(225, 242, 218, 0.88);
+    color: #174f3b;
+
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   8. BUTTONS
+========================================= */
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 42px;
+    padding: 10px 20px;
+
+    border-radius: 999px;
+
+    font-size: 0.86rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background 0.18s ease;
+}
+
+.btn-primary {
+    color: #fff;
+
+    background: linear-gradient(135deg,
+            #28694d,
+            #12452f);
+
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    box-shadow: 0 5px 14px rgba(20, 75, 49, 0.18);
+}
+
+.btn-secondary {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.94);
+}
+
+@media (hover: hover) {
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-primary:hover {
+        box-shadow: 0 8px 20px rgba(20, 75, 49, 0.25);
+    }
+}
+
+/* =========================================
+   9. SECTION SCROLL POSITION
+========================================= */
+
+section {
+    scroll-margin-top: 100px;
+}
+
+/* =========================================
+   10. DARK THEME
+========================================= */
+
+html[data-theme='dark'] {
+    --ink: #eaf3e9;
+    --muted: #c1d0c4;
+    --glass: rgba(22, 48, 36, 0.72);
+    --line: rgba(231, 247, 231, 0.2);
+    --cream: #172d22;
+}
+
+html[data-theme='dark'] body {
+    background-color: #13271d;
+}
+
+html[data-theme='dark'] .glass-card {
+    background: rgba(25, 54, 39, 0.8);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+
+html[data-theme='dark'] .project-card p,
+html[data-theme='dark'] .skill-card,
+html[data-theme='dark'] .certificate-card {
+    color: var(--ink);
+}
+
+html[data-theme='dark'] .nav-link {
+    color: #e1ede3;
+}
+
+html[data-theme='dark'] .btn-secondary,
+html[data-theme='dark'] .social-button,
+html[data-theme='dark'] .tech-item {
+    color: #eaf3e9;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================
+   11. TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+    :root {
+        --page-padding: 28px;
+    }
+}
+
+/* =========================================
+   12. MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+    :root {
+        --page-padding: 20px;
+    }
+
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+
+    .page-shell {
+        padding-top: 12px;
+    }
+
+    .glass-panel {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --page-padding: 14px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding-inline: 16px;
+        font-size: 0.82rem;
+    }
+}
+
+/* =========================================
+   13. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
