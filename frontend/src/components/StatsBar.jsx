@@ -4,8 +4,8 @@ import { Boxes, Award, Eye, Users, MapPin, Send } from 'lucide-react';
 const stats = [
   { icon: Boxes, value: '6+', label: 'Featured Projects' },
   { icon: Award, value: '12+', label: 'Certifications & Courses' },
-  { icon: Eye, value: '2K+', label: 'Portfolio Views' },
-  { icon: Users, value: '500+', label: 'LinkedIn Connections' }
+  { icon: Eye, value: '3', label: 'Core AI/ML Projects' },
+  { icon: Users, value: '1', label: 'Research Project' }
 ];
 
 export default function StatsBar() {
